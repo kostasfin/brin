@@ -384,11 +384,11 @@ input[type="range"].c-range::-moz-range-thumb{
 footer{
   background:var(--ink);color:#E5E5EC;padding:44px 0 36px;border-top:var(--border);
 }
-.ft-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;font-size:14px}
+.ft-grid{display:grid;grid-template-columns:1fr;gap:12px;font-size:14px;max-width:760px}
+.ft-brand{line-height:1.55}
 footer b{display:block;color:#fff;font-size:15px;margin-bottom:8px}
 footer a{color:var(--yellow);text-decoration:none}
 footer a:hover{text-decoration:underline}
-.lnk{background:none;border:0;color:var(--yellow);font:inherit;cursor:pointer;padding:0;text-decoration:underline;display:block;margin-bottom:6px}
 .copy{
   margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);
   font-size:13px;color:#A1A1AA;
@@ -436,7 +436,7 @@ footer a:hover{text-decoration:underline}
   .hero-grid,.calc-wrap,.ba-grid,.author-box,.offer-grid{grid-template-columns:1fr}
   .panels-grid,.kit-grid{grid-template-columns:1fr}
   .chips-grid{grid-template-columns:1fr 1fr}
-  .ft-grid{grid-template-columns:1fr}
+  .ft-grid{max-width:none}
 }
 @media(max-width:768px){
   body{padding-bottom:76px}
@@ -837,19 +837,9 @@ footer a:hover{text-decoration:underline}
 <footer>
   <div class="wrap">
     <div class="ft-grid">
-      <div>
+      <div class="ft-brand">
         <b>Евгений Брин · Личный бюджет</b>
         Цифровой комплект «Управление личным бюджетом: как убрать 30–50% лишних трат за 1 месяц». Стоимость 490 ₽. Материалы предоставляются в электронном виде по ссылке сразу после оплаты.
-      </div>
-      <div>
-        <b>Контакты</b>
-        Почта: <a class="js-email" href="mailto:support@example.com">support@example.com</a><br>
-        Ответ в течение 24 часов
-      </div>
-      <div>
-        <b>Документы</b>
-        <button class="lnk js-offer" type="button">Публичная оферта</button>
-        <span class="js-seller">ИП / Самозанятый · ИНН XXXXXXXXXXXX</span>
       </div>
     </div>
     <div class="copy">
@@ -879,7 +869,7 @@ footer a:hover{text-decoration:underline}
     <h3 id="offerT">Публичная оферта</h3>
     <p style="color:var(--muted)">о продаже цифрового комплекта «Управление личным бюджетом»</p>
     <h4>1. Общие положения</h4>
-    <p>Настоящий документ является публичной офертой (ст. 435, п. 2 ст. 437 ГК РФ) продавца — <span class="js-seller">ИП / Самозанятый · ИНН XXXXXXXXXXXX</span> (далее — Продавец) — любому дееспособному лицу (далее — Покупатель). Оплата означает полный и безоговорочный акцепт оферты (п. 3 ст. 438 ГК РФ).</p>
+    <p>Настоящий документ является публичной офертой (ст. 435, п. 2 ст. 437 ГК РФ) продавца — <span class="js-seller">ИП / Самозанятый</span> (далее — Продавец) — любому дееспособному лицу (далее — Покупатель). Оплата означает полный и безоговорочный акцепт оферты (п. 3 ст. 438 ГК РФ).</p>
     <h4>2. Предмет</h4>
     <p>Продавец предоставляет Покупателю доступ к цифровому комплекту «Управление личным бюджетом: как убрать 30–50% лишних трат за 1 месяц» (автор — Евгений Брин): PDF-книга (23 стр.), PDF-чек-лист (5 стр.), шаблоны таблиц Excel и Google Таблиц (5 листов). Комплект предоставляется для личного некоммерческого использования.</p>
     <h4>3. Стоимость и оплата</h4>
@@ -895,7 +885,7 @@ footer a:hover{text-decoration:underline}
     <h4>8. Персональные данные</h4>
     <p>Покупатель соглашается на обработку имени, электронной почты и телефона в целях исполнения договора в соответствии с 152-ФЗ «О персональных данных».</p>
     <h4>9. Реквизиты</h4>
-    <p><span class="js-seller">ИП / Самозанятый · ИНН XXXXXXXXXXXX</span><br>Почта: <a class="js-email" href="mailto:support@example.com">support@example.com</a></p>
+    <p><span class="js-seller">ИП / Самозанятый</span><br>Почта: <a class="js-email" href="mailto:support@example.com">support@example.com</a></p>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -905,7 +895,7 @@ footer a:hover{text-decoration:underline}
 const CONFIG = {
   paymentUrl: "https://ВАША-ССЫЛКА.payform.ru", // Вставьте рабочую ссылку на оплату в Продамусе
   supportEmail: "support@example.com",          // Ваша почта для покупателей
-  sellerInfo: "ИП / Самозанятый · ИНН XXXXXXXXXXXX" // Ваши реквизиты для модерации Продамуса
+  sellerInfo: "ИП / Самозанятый" // Реквизиты продавца без плейсхолдера ИНН
 };
 /* =========================================================================== */
 (function(){
@@ -974,11 +964,14 @@ const CONFIG = {
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   var modal = document.getElementById("offer");
-  function openM(){ modal.classList.add("open"); document.body.style.overflow = "hidden"; }
-  function closeM(){ modal.classList.remove("open"); document.body.style.overflow = ""; }
+  function openM(){ if (modal) { modal.classList.add("open"); document.body.style.overflow = "hidden"; } }
+  function closeM(){ if (modal) { modal.classList.remove("open"); document.body.style.overflow = ""; } }
   document.querySelectorAll(".js-offer").forEach(function(b){ b.addEventListener("click", openM); });
-  modal.querySelector(".mclose").addEventListener("click", closeM);
-  modal.addEventListener("click", function(e){ if (e.target === modal) closeM(); });
+  if (modal) {
+    var closeBtn = modal.querySelector(".mclose");
+    if (closeBtn) closeBtn.addEventListener("click", closeM);
+    modal.addEventListener("click", function(e){ if (e.target === modal) closeM(); });
+  }
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeM(); });
   if (location.hash === "#oferta") openM();
 })();
