@@ -470,7 +470,7 @@ footer a:hover{text-decoration:underline}
       <a href="#author">Об авторе</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm js-pay-link" href="#price">Забрать за 490 ₽</a>
+    <a class="btn btn-sm js-pay-link" href="https://yookassa.ru/my/i/ayfm3fI6PsoN/l" target="_blank" rel="noopener">Забрать за 490 ₽</a>
   </div>
 </header>
 
@@ -483,7 +483,7 @@ footer a:hover{text-decoration:underline}
       <h1>Деньги приходят — и исчезают к 20-му числу?</h1>
       <p class="hero-sub"><span class="hl">Убери 30–50% лишних трат за 30 дней</span> без жёстких запретов, блокнотов и чувства, что ты себе во всём отказываешь.</p>
       <div class="hero-cta-row">
-        <a class="btn btn-yellow js-pay-link" href="#price">Забрать комплект за 490 ₽ →</a>
+        <a class="btn btn-yellow js-pay-link" href="https://yookassa.ru/my/i/ayfm3fI6PsoN/l" target="_blank" rel="noopener">Забрать комплект за 490 ₽ →</a>
         <a class="btn btn-ghost" href="#calc">Посчитать утечки ↓</a>
       </div>
       <div class="trust-bar">
@@ -610,7 +610,7 @@ footer a:hover{text-decoration:underline}
           <div class="sub" id="outDays">Комплект стоит 490 ₽ — он вернётся тебе уже за 2 дня после ревизии.</div>
         </div>
 
-        <a class="btn btn-green js-pay-link" href="#price">Забрать комплект за 490 ₽ →</a>
+        <a class="btn btn-green js-pay-link" href="https://yookassa.ru/my/i/ayfm3fI6PsoN/l" target="_blank" rel="noopener">Забрать комплект за 490 ₽ →</a>
       </div>
     </div>
   </div>
@@ -791,7 +791,7 @@ footer a:hover{text-decoration:underline}
           <li><b>5 готовых таблиц</b> в Excel и Google Таблицах с формулами</li>
           <li><b>Доступ сразу после оплаты</b> — на экране и в письме на почту</li>
         </ul>
-        <a class="btn btn-yellow js-pay-link" href="#price" style="width:100%;font-size:18.5px">Забрать комплект за 490 ₽ →</a>
+        <a class="btn btn-yellow js-pay-link" href="https://yookassa.ru/my/i/ayfm3fI6PsoN/l" target="_blank" rel="noopener" style="width:100%;font-size:18.5px">Забрать комплект за 490 ₽ →</a>
         <ol class="offer-steps">
           <li><b>1</b><span>Оплачиваете 490 ₽ картой или по СБП на защищённой странице Продамуса.</span></li>
           <li><b>2</b><span>Сразу получаете ссылку на все материалы комплекта на Google Диске.</span></li>
@@ -858,7 +858,7 @@ footer a:hover{text-decoration:underline}
 <div class="mobile-bar" role="region" aria-label="Быстрая покупка">
   <div class="mobile-bar-in">
     <div class="mp"><b>490 ₽</b><span>PDF + Чек-лист + 5 таблиц</span></div>
-    <a class="btn btn-yellow js-pay-link" href="#price">Забрать комплект →</a>
+    <a class="btn btn-yellow js-pay-link" href="https://yookassa.ru/my/i/ayfm3fI6PsoN/l" target="_blank" rel="noopener">Забрать комплект →</a>
   </div>
 </div>
 
@@ -893,7 +893,7 @@ footer a:hover{text-decoration:underline}
 <script>
 /* ===================== НАСТРОЙКИ — МЕНЯТЬ ТОЛЬКО ЗДЕСЬ ===================== */
 const CONFIG = {
-  paymentUrl: "https://ВАША-ССЫЛКА.payform.ru", // Вставьте рабочую ссылку на оплату в Продамусе
+  paymentUrl: "https://yookassa.ru/my/i/ayfm3fI6PsoN/l", // Вставьте рабочую ссылку на оплату в Продамусе
   supportEmail: "support@example.com",          // Ваша почта для покупателей
   sellerInfo: "ИП / Самозанятый" // Реквизиты продавца без плейсхолдера ИНН
 };
@@ -947,17 +947,8 @@ const CONFIG = {
   [sCoffee, sSubs, sImp].forEach(el => el.addEventListener("input", recalc));
   recalc();
 
-  var isPlaceholder = !CONFIG.paymentUrl || CONFIG.paymentUrl.indexOf("ВАША-ССЫЛКА") !== -1;
-  var toast = document.getElementById("toast"), tt;
-  function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("show"); }, 3200); }
   document.querySelectorAll(".js-pay-link").forEach(function(a){
-    if (!isPlaceholder) { a.href = CONFIG.paymentUrl; a.target = "_blank"; a.rel = "noopener"; }
-    else a.addEventListener("click", function(e){
-      e.preventDefault();
-      var p = document.getElementById("price");
-      if (p.getBoundingClientRect().top > 120 || p.getBoundingClientRect().bottom < 0) p.scrollIntoView({behavior:"smooth"});
-      showToast("Оплата скоро откроется. Ссылка на оплату ещё не подключена.");
-    });
+    a.href = CONFIG.paymentUrl; a.target = "_blank"; a.rel = "noopener";
   });
   document.querySelectorAll(".js-email").forEach(function(a){ a.textContent = CONFIG.supportEmail; a.href = "mailto:" + CONFIG.supportEmail; });
   document.querySelectorAll(".js-seller").forEach(function(s){ s.textContent = CONFIG.sellerInfo; });
